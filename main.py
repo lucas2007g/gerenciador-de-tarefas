@@ -1,5 +1,3 @@
-print("funcionando")
-print("hoje nao deu pra mexer no projeto")
 import sqlite3 
 
 con = sqlite3.connect("banco.db")
@@ -26,6 +24,39 @@ def listTask():
         status = "[x]" if concluido else "[ ]"
         print(f"{idtask}, {titulo}, {status}")
 
-addTask()
-listTask()
+def concTask(idParam):
+    cur.execute("SELECT titulo FROM tarefas WHERE id = ?", (idParam,))
+    tarefas = cur.fetchone()
+
+    if tarefas is None:
+        print("sem tarefas disponíveis no banco")
+        return
+
+
+    tituloGuard = tarefas[0]
+    concAccept = str(input(f"Quer concluir a tarefa {tituloGuard}? (s/n): ")).strip().lower()
+    if concAccept == "s":
+        cur.execute("UPDATE tarefas SET concluido = 1 WHERE id =?", (idParam,))
+        con.commit()
+
+
+
+
+## a,b,c,d etc etc são as ordens dos inputs
+while True:
+    print("=== G E R E N C I A D O R _ D E _ T A R E F A S ===")
+    a = int(input("1. Adicionar tarefa \n" "2. Concluir Tarefa\n" "3. Listar tarefas \n" "Digite aqui: "))
+    ## a = menu principal
+
+    if a == 1:
+        addTask()
+    elif a == 2:
+        b = int(input("Insira o ID da tarefa para concluir: "))
+        concTask(b)
+        listTask()
+    elif a == 3:
+        listTask()
+    else:
+        print("Comando não encontrado")
+
 
