@@ -40,12 +40,25 @@ def concTask(idParam):
         con.commit()
 
 
+def delTask(idParam):
+    cur.execute("SELECT titulo FROM tarefas WHERE id = ?", (idParam,))
+    tarefas = cur.fetchone()
 
+    if tarefas is None:
+        print("sem tarefas disponíveis no banco")
+        return
+
+    tituloGuard = tarefas[0]
+    delAccept = str(input(f"Quer deletar a tarefa {tituloGuard}? (s/n): ")).strip().lower()
+    if delAccept == "s":
+        cur.execute("DELETE FROM tarefas WHERE id =?", (idParam,))
+        con.commit()
+        print("Tarefa Deletada com sucesso!")
 
 ## a,b,c,d etc etc são as ordens dos inputs
 while True:
     print("=== G E R E N C I A D O R _ D E _ T A R E F A S ===")
-    a = int(input("1. Adicionar tarefa \n" "2. Concluir Tarefa\n" "3. Listar tarefas \n" "Digite aqui: "))
+    a = int(input("1. Adicionar tarefa \n" "2. Concluir Tarefa\n" "3. Listar tarefas \n" "4. Deletar tarefa \n" "Digite aqui: "))
     ## a = menu principal
 
     if a == 1:
@@ -55,6 +68,10 @@ while True:
         concTask(b)
         listTask()
     elif a == 3:
+        listTask()
+    elif a == 4:
+        c = int(input("Insira o ID da tarefa que quer DELETAR: "))
+        delTask(c)
         listTask()
     else:
         print("Comando não encontrado")
