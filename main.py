@@ -56,24 +56,29 @@ def delTask(idParam):
         print("Tarefa Deletada com sucesso!")
 
 ## a,b,c,d etc etc são as ordens dos inputs
-while True:
-    print("=== G E R E N C I A D O R _ D E _ T A R E F A S ===")
-    a = int(input("1. Adicionar tarefa \n" "2. Concluir Tarefa\n" "3. Listar tarefas \n" "4. Deletar tarefa \n" "Digite aqui: "))
-    ## a = menu principal
+def main():
+    while True:
+        print("=== G E R E N C I A D O R _ D E _ T A R E F A S ===")
+        a = int(input("1. Adicionar tarefa \n" "2. Concluir Tarefa\n" "3. Listar tarefas \n" "4. Deletar tarefa \n" "0. Fechar \n" "Digite aqui: "))
+        ## a = menu principal
 
-    if a == 1:
-        addTask()
-    elif a == 2:
-        b = int(input("Insira o ID da tarefa para concluir: "))
-        concTask(b)
-        listTask()
-    elif a == 3:
-        listTask()
-    elif a == 4:
-        c = int(input("Insira o ID da tarefa que quer DELETAR: "))
-        delTask(c)
-        listTask()
-    else:
-        print("Comando não encontrado")
+        if a == 1:
+            addTask()
+        elif a == 2:
+            b = int(input("Insira o ID da tarefa para concluir: "))
+            concTask(b)
+            listTask()
+        elif a == 3:
+            listTask()
+        elif a == 4:
+            c = int(input("Insira o ID da tarefa que quer DELETAR: "))
+            delTask(c)
+            listTask()
+        elif a == 0:
+            break
+        else:
+            print("Comando não encontrado")
 
 
+if __name__ == "__main__":
+    main()
